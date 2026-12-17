@@ -35,7 +35,7 @@ func (User) TableName() string {
 	return "user"
 }
 
-// BeforeCreate 创建前使用 Argon2id 哈希密码并设置默认昵称
+// BeforeCreate 创建前设置默认昵称
 func (u *User) BeforeCreate(_ *gorm.DB) error {
 	if u.NetID == "" {
 		return errors.New("学号不能为空")
